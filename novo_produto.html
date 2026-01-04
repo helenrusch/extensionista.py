@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Novo Produto</h2>
+
+<form method="post" class="form">
+  <label>Nome:</label>
+  <input name="nome">
+
+  <label>Quantidade:</label>
+  <input name="quantidade" type="number">
+
+  <label>Data de Entrada:</label>
+  <input type="date" name="data_entrada">
+
+  <label>Validade:</label>
+  <input type="date" name="validade">
+
+  <button type="submit">Salvar</button>
+</form>
+
+{% endblock %}

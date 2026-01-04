@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Produtos no Estoque</h2>
+
+{% if alertas %}
+<div class="alert">
+  ⚠ Produtos próximos do vencimento
+</div>
+{% endif %}
+
+<table>
+  <tr>
+    <th>Produto</th>
+    <th>Quantidade</th>
+    <th>Validade</th>
+    <th>Dias restantes</th>
+    <th>Ações</th>
+  </tr>
+
+  {% for p in produtos %}
+  <tr class="{% if p in alertas %}warning{% endif %}">
+    <td>{{ p.nome }}</td>
+    <td>{{ p.quantidade }}</td>
+    <td>{{ p.validade }}</td>
+    <td>{{ p.dias_para_vencer() }}</td>
+    <td>
+      <a href="/editar/{{ p.id }}">Editar</a>
+      <a href="/excluir/{{ p.id }}">Excluir</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

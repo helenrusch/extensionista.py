@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Editar Produto</h2>
+
+<form method="post" class="form">
+  <label>Nome:</label>
+  <input name="nome" value="{{ form.nome.data }}">
+
+  <label>Quantidade:</label>
+  <input name="quantidade" type="number" value="{{ form.quantidade.data }}">
+
+  <label>Data de Entrada:</label>
+  <input type="date" name="data_entrada" value="{{ form.data_entrada.data }}">
+
+  <label>Validade:</label>
+  <input type="date" name="validade" value="{{ form.validade.data }}">
+
+  <button type="submit">Salvar</button>
+</form>
+
+{% endblock %}
